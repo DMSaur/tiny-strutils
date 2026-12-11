@@ -1,6 +1,6 @@
 import unittest
 
-from strutils import slugify, truncate
+from strutils import slugify, title_case, truncate
 
 
 class SlugifyTests(unittest.TestCase):
@@ -9,6 +9,14 @@ class SlugifyTests(unittest.TestCase):
 
     def test_lowercases_and_splits_on_whitespace(self):
         self.assertEqual(slugify("  Multiple   Spaces "), "multiple-spaces")
+
+
+class TitleCaseTests(unittest.TestCase):
+    def test_capitalizes_each_word(self):
+        self.assertEqual(title_case("hello world"), "Hello World")
+
+    def test_normalizes_whitespace(self):
+        self.assertEqual(title_case("  multiple   spaces "), "Multiple Spaces")
 
 
 class TruncateTests(unittest.TestCase):
