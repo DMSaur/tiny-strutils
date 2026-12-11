@@ -1,6 +1,6 @@
 import unittest
 
-from strutils import slugify, truncate
+from strutils import slugify, title_case, truncate
 
 
 class SlugifyTests(unittest.TestCase):
@@ -17,6 +17,17 @@ class TruncateTests(unittest.TestCase):
 
     def test_long_text_is_cut_with_ellipsis(self):
         self.assertEqual(truncate("abcdefgh", 5), "abcd…")
+
+
+class TitleCaseTests(unittest.TestCase):
+    def test_capitalizes_each_word(self):
+        self.assertEqual(title_case("hello world"), "Hello World")
+
+    def test_lowercases_remaining_letters(self):
+        self.assertEqual(title_case("hELLO wORLD"), "Hello World")
+
+    def test_collapses_whitespace(self):
+        self.assertEqual(title_case("  extra   spaces "), "Extra Spaces")
 
 
 if __name__ == "__main__":
