@@ -4,7 +4,7 @@
 def slugify(text):
     """Turn text into a URL slug: lowercase words joined by hyphens."""
     words = text.lower().split()
-    return "_".join(words)
+    return "-".join(words)
 
 
 def truncate(text, max_len):
@@ -12,3 +12,8 @@ def truncate(text, max_len):
     if len(text) <= max_len:
         return text
     return text[: max_len - 1] + "…"
+
+
+def title_case(text):
+    """Capitalize the first letter of each word."""
+    return " ".join(word.capitalize() for word in text.split())
