@@ -1,6 +1,14 @@
 import unittest
 
-from strutils import slugify, truncate
+from strutils import slugify, title_case, truncate
+
+
+class TitleCaseTests(unittest.TestCase):
+    def test_capitalizes_each_word(self):
+        self.assertEqual(title_case("hello world"), "Hello World")
+
+    def test_single_word(self):
+        self.assertEqual(title_case("hello"), "Hello")
 
 
 class SlugifyTests(unittest.TestCase):
